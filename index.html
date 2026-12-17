@@ -1,586 +1,502 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="OFERTARADAR AI: plataforma inteligente para analizar productos, comparar precios y detectar oportunidades comerciales.">
-  <meta name="theme-color" content="#100725">
-  <title>OFERTARADAR AI | Inteligencia comercial</title>
-
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #080513;
-      --panel: #130d27;
-      --purple: #a855f7;
-      --cyan: #42d9f5;
-      --text: #f7f3ff;
-      --muted: #b9afce;
-      --line: rgba(190,150,255,.2);
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      background:
-        radial-gradient(ellipse at 78% 5%,rgba(117,42,202,.22),transparent 34%),
-        radial-gradient(ellipse at 10% 45%,rgba(35,175,219,.10),transparent 35%),
-        var(--bg);
-      color: var(--text);
-      font-family: Inter,Segoe UI,Arial,sans-serif;
-      line-height: 1.6;
-    }
-
-    a { color: inherit; }
-
-    .wrap {
-      width: min(1120px,calc(100% - 40px));
-      margin: auto;
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 22px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 800;
-      letter-spacing: .04em;
-    }
-
-    .brand img {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-      border-radius: 50%;
-    }
-
-    .nav a {
-      font-size: 14px;
-      text-decoration: none;
-      color: var(--muted);
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      gap: 55px;
-      align-items: center;
-      padding: 86px 0 76px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      gap: 9px;
-      align-items: center;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 7px 13px;
-      color: #d8b8ff;
-      font-size: 12px;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #bd74ff;
-      box-shadow: 0 0 12px #bd74ff;
-    }
-
-    .hero h1 {
-      font-size: clamp(42px,6vw,70px);
-      line-height: 1.04;
-      letter-spacing: -.045em;
-      margin: 22px 0;
-    }
-
-    .gradient {
-      background: linear-gradient(90deg,#fff 15%,#c88bff 58%,#53dff4);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .lead {
-      max-width: 650px;
-      color: var(--muted);
-      font-size: 18px;
-    }
-
-    .actions {
-      display: flex;
-      gap: 13px;
-      flex-wrap: wrap;
-      margin-top: 30px;
-    }
-
-    .btn {
-      display: inline-block;
-      text-decoration: none;
-      padding: 12px 19px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    .primary {
-      background: linear-gradient(100deg,#8138d8,#4a9de9);
-      box-shadow: 0 8px 30px rgba(126,57,214,.25);
-      border: none;
-      color: white;
-    }
-
-    .secondary {
-      border: 1px solid var(--line);
-      color: #e8dcfa;
-    }
-
-    .logo-stage {
-      display: grid;
-      place-items: center;
-      min-height: 330px;
-      position: relative;
-    }
-
-    .halo {
-      position: absolute;
-      width: min(330px,80vw);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: radial-gradient(circle,rgba(130,50,220,.22),rgba(54,206,235,.06) 56%,transparent 70%);
-      filter: blur(5px);
-    }
-
-    .logo-stage img {
-      position: relative;
-      width: min(280px,70vw);
-      height: auto;
-      border-radius: 50%;
-      box-shadow: 0 0 70px rgba(137,55,228,.22);
-    }
-
-    section { padding: 45px 0; }
-
-    .section-head {
-      max-width: 700px;
-      margin-bottom: 25px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(27px,4vw,38px);
-      margin: 0 0 10px;
-      letter-spacing: -.03em;
-    }
-
-    .section-head p { color: var(--muted); }
-
-    /* BUSCADOR */
-
-    .search-section {
-      padding: 35px 0 65px;
-    }
-
-    .search-panel {
-      background: linear-gradient(145deg,rgba(31,20,56,.96),rgba(13,10,28,.96));
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 30px;
-      box-shadow: 0 15px 55px rgba(0,0,0,.2);
-    }
-
-    .search-panel h2 {
-      font-size: 30px;
-      margin: 0 0 8px;
-    }
-
-    .search-description {
-      color: var(--muted);
-      margin-bottom: 24px;
-    }
-
-    .search-form {
-      display: flex;
-      gap: 12px;
-    }
-
-    .search-input {
-      flex: 1;
-      min-width: 0;
-      padding: 16px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: #080513;
-      color: white;
-      font-size: 15px;
-      outline: none;
-    }
-
-    .search-input:focus {
-      border-color: var(--purple);
-      box-shadow: 0 0 0 3px rgba(168,85,247,.12);
-    }
-
-    .search-button {
-      padding: 14px 23px;
-      border: none;
-      border-radius: 10px;
-      background: linear-gradient(100deg,#8138d8,#4a9de9);
-      color: white;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 14px;
-    }
-
-    .search-button:hover { filter: brightness(1.12); }
-
-    .search-message {
-      margin-top: 20px;
-      padding: 15px;
-      border-radius: 10px;
-      background: rgba(66,217,245,.07);
-      border: 1px solid rgba(66,217,245,.2);
-      color: var(--muted);
-      font-size: 14px;
-      display: none;
-    }
-
-    .search-message.visible { display: block; }
-
-    .search-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin-top: 20px;
-    }
-
-    .tag {
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 6px 12px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    /* FUNCIONALIDADES */
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 16px;
-    }
-
-    .card {
-      background: linear-gradient(150deg,rgba(31,20,56,.92),rgba(15,11,29,.92));
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 23px;
-    }
-
-    .icon {
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      border-radius: 12px;
-      background: rgba(151,77,229,.16);
-      color: #d7a5ff;
-      font-size: 21px;
-    }
-
-    .card h3 { margin: 15px 0 7px; }
-
-    .card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .status {
-      margin: 40px 0 55px;
-      padding: 25px;
-      border: 1px solid rgba(66,217,245,.25);
-      background: rgba(26,117,143,.08);
-      border-radius: 16px;
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-    }
-
-    .status strong {
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .status p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .status-mark {
-      flex: none;
-      width: 11px;
-      height: 11px;
-      margin-top: 7px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 14px var(--cyan);
-    }
-
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 25px 0 35px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    footer .foot {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .disclaimer {
-      font-size: 12px;
-      color: #8f85a6;
-      margin-top: 10px;
-    }
-
-    @media(max-width:760px) {
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 10px;
-        padding: 58px 0 40px;
-      }
-
-      .logo-stage {
-        min-height: 250px;
-        grid-row: 1;
-      }
-
-      .hero-copy { grid-row: 2; }
-
-      .cards { grid-template-columns: 1fr; }
-
-      .search-form { flex-direction: column; }
-
-      .search-button { width: 100%; }
-
-      .nav { padding: 15px 0; }
-
-      .nav>a { display: none; }
-
-      .lead { font-size: 16px; }
-
-      .search-panel { padding: 22px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="OFERTARADAR AI - Inteligencia comercial para encontrar oportunidades en Mercado Libre Argentina.">
+<meta name="theme-color" content="#080513">
+<title>OFERTARADAR AI | Inteligencia comercial</title>
+
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#080513;
+  --panel:#130d27;
+  --purple:#a855f7;
+  --cyan:#42d9f5;
+  --text:#f7f3ff;
+  --muted:#b9afce;
+  --line:rgba(190,150,255,.2);
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  background:radial-gradient(ellipse at 78% 5%,rgba(117,42,202,.22),transparent 34%),var(--bg);
+  color:var(--text);
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  line-height:1.6;
+}
+a { color:inherit; }
+.wrap { width:min(1120px,calc(100% - 40px)); margin:auto; }
+
+.nav {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 0;
+  border-bottom:1px solid var(--line);
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:800;
+}
+.brand img {
+  width:48px;
+  height:48px;
+  object-fit:contain;
+  border-radius:50%;
+}
+.nav a { text-decoration:none;color:var(--muted);font-size:14px; }
+
+.hero {
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:40px;
+  align-items:center;
+  padding:65px 0;
+}
+.eyebrow {
+  display:inline-block;
+  border:1px solid var(--line);
+  border-radius:30px;
+  padding:7px 13px;
+  color:#d8b8ff;
+  font-size:12px;
+  letter-spacing:.1em;
+}
+.hero h1 {
+  font-size:clamp(40px,6vw,68px);
+  line-height:1.05;
+  margin:22px 0;
+  letter-spacing:-.04em;
+}
+.gradient {
+  background:linear-gradient(90deg,#fff,#c88bff,#53dff4);
+  background-clip:text;
+  color:transparent;
+}
+.lead { color:var(--muted);font-size:18px;max-width:650px; }
+.logo-stage { display:grid;place-items:center;min-height:280px; }
+.logo-stage img {
+  width:min(280px,75%);
+  border-radius:50%;
+  box-shadow:0 0 70px rgba(137,55,228,.22);
+}
+
+section { padding:42px 0; }
+.section-head { margin-bottom:25px;max-width:720px; }
+.section-head h2 { font-size:clamp(27px,4vw,38px);margin:0 0 8px; }
+.section-head p { color:var(--muted);margin:0; }
+
+.search-panel {
+  background:linear-gradient(145deg,#19102f,#0e0a1d);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:28px;
+  box-shadow:0 15px 50px rgba(0,0,0,.2);
+}
+.search-panel h3 { margin:0 0 8px;font-size:22px; }
+.search-panel .description { color:var(--muted);font-size:14px; }
+
+.search-form {
+  display:grid;
+  grid-template-columns:1fr 190px;
+  gap:12px;
+  margin-top:22px;
+}
+input,select {
+  width:100%;
+  padding:14px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:#0b0717;
+  color:white;
+  font-size:15px;
+  outline:none;
+}
+input:focus,select:focus { border-color:var(--purple); }
+
+.btn {
+  display:inline-block;
+  border:0;
+  border-radius:10px;
+  padding:13px 20px;
+  font-weight:700;
+  cursor:pointer;
+  text-decoration:none;
+  font-size:14px;
+}
+.primary {
+  background:linear-gradient(100deg,#8138d8,#4a9de9);
+  color:white;
+}
+.secondary {
+  background:transparent;
+  border:1px solid var(--line);
+  color:white;
+}
+.search-button { width:100%;margin-top:12px; }
+
+.notice {
+  margin-top:18px;
+  padding:13px;
+  border-radius:10px;
+  background:rgba(66,217,245,.07);
+  border:1px solid rgba(66,217,245,.2);
+  color:var(--muted);
+  font-size:13px;
+}
+.results {
+  margin-top:25px;
+  display:none;
+}
+.results h3 { margin-bottom:15px; }
+.result-empty {
+  padding:25px;
+  border:1px dashed var(--line);
+  border-radius:12px;
+  text-align:center;
+  color:var(--muted);
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.card {
+  background:linear-gradient(150deg,rgba(31,20,56,.92),rgba(15,11,29,.92));
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:23px;
+}
+.icon {
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:rgba(151,77,229,.16);
+  color:#d7a5ff;
+  font-size:21px;
+}
+.card h3 { margin:15px 0 7px;font-size:18px; }
+.card p { margin:0;color:var(--muted);font-size:14px; }
+
+.status {
+  margin:40px 0 55px;
+  padding:23px;
+  border:1px solid rgba(66,217,245,.25);
+  background:rgba(26,117,143,.08);
+  border-radius:16px;
+}
+.status strong { display:block;margin-bottom:5px; }
+.status p { margin:0;color:var(--muted);font-size:14px; }
+
+footer {
+  border-top:1px solid var(--line);
+  padding:25px 0 35px;
+  color:var(--muted);
+  font-size:13px;
+}
+.foot {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.disclaimer { font-size:12px;margin-top:10px;color:#8f85a6; }
+
+@media(max-width:760px) {
+  .hero { grid-template-columns:1fr;padding:40px 0; }
+  .logo-stage { min-height:190px; }
+  .cards { grid-template-columns:1fr; }
+  .search-form { grid-template-columns:1fr; }
+  .search-panel { padding:20px; }
+  .lead { font-size:16px; }
+}
+</style>
 </head>
 
 <body>
 
-  <header class="wrap nav">
-    <div class="brand">
-      <img src="logo.webp" alt="Logotipo OFERTARADAR AI">
-      <span>OFERTARADAR AI</span>
-    </div>
-    <a href="#proyecto">Conocé el proyecto</a>
-  </header>
+<header class="wrap nav">
+  <div class="brand">
+    <img src="logo.webp" alt="Logotipo OFERTARADAR AI">
+    <span>OFERTARADAR AI</span>
+  </div>
+  <a href="#proyecto">Conocé el proyecto</a>
+</header>
 
-  <main>
+<main>
 
-    <!-- PRESENTACIÓN -->
+<div class="wrap hero">
+  <div>
+    <div class="eyebrow">● INTELIGENCIA COMERCIAL</div>
+    <h1>
+      <span class="gradient">Detectar oportunidades.</span><br>
+      Analizar mejor.
+    </h1>
+    <p class="lead">
+      Una plataforma inteligente diseñada para explorar productos,
+      comparar precios y detectar oportunidades comerciales
+      en Mercado Libre Argentina.
+    </p>
+    <a class="btn primary" href="#buscador">Comenzar análisis</a>
+    <a class="btn secondary" href="#funciones">Conocer funciones</a>
+  </div>
 
-    <div class="wrap hero">
-      <div class="hero-copy">
-        <div class="eyebrow">
-          <i class="dot"></i>
-          Tecnología en desarrollo
-        </div>
+  <div class="logo-stage">
+    <img src="logo.webp" alt="OFERTARADAR AI">
+  </div>
+</div>
 
-        <h1>
-          <span class="gradient">Detectar oportunidades.</span>
-          <br>Analizar mejor.
-        </h1>
+<section class="wrap" id="buscador">
 
-        <p class="lead">
-          OFERTARADAR AI es una plataforma orientada al análisis
-          inteligente de productos y precios para identificar
-          posibles oportunidades comerciales en Mercado Libre Argentina.
-        </p>
+  <div class="section-head">
+    <h2>Buscador inteligente de productos</h2>
+    <p>
+      Explorá productos y prepará tus análisis comerciales
+      desde una única plataforma.
+    </p>
+  </div>
 
-        <div class="actions">
-          <a class="btn primary" href="#buscador">Buscar productos</a>
-          <a class="btn secondary" href="#funciones">Ver funcionalidades</a>
-        </div>
+  <div class="search-panel">
+    <h3>¿Qué producto querés analizar?</h3>
+    <p class="description">
+      Introducí el nombre del producto que querés investigar.
+    </p>
+
+    <form id="searchForm">
+      <div class="search-form">
+        <input
+          id="productQuery"
+          type="search"
+          placeholder="Ej.: Notebook Lenovo, celular Samsung..."
+          minlength="2"
+          maxlength="120"
+          required
+        >
+
+        <select id="category">
+          <option value="">Todas las categorías</option>
+          <option value="notebooks">Notebooks</option>
+          <option value="celulares">Celulares</option>
+          <option value="electronica">Electrónica</option>
+          <option value="herramientas">Herramientas</option>
+          <option value="hogar">Hogar</option>
+          <option value="otros">Otros</option>
+        </select>
       </div>
 
-      <div class="logo-stage">
-        <div class="halo"></div>
-        <img src="logo.webp" alt="OFERTARADAR AI">
-      </div>
-    </div>
+      <button class="btn primary search-button" type="submit">
+        BUSCAR PRODUCTOS
+      </button>
+    </form>
 
-    <!-- BUSCADOR DE PRODUCTOS -->
-
-    <section class="wrap search-section" id="buscador">
-
-      <div class="search-panel">
-
-        <div class="eyebrow">
-          <i class="dot"></i>
-          Módulo de exploración
-        </div>
-
-        <h2>Buscador de productos</h2>
-
-        <p class="search-description">
-          Escribí el nombre de un producto para preparar
-          su análisis comercial.
-        </p>
-
-        <form class="search-form" id="productSearch">
-
-          <input
-            class="search-input"
-            type="search"
-            id="productQuery"
-            placeholder="Ejemplo: notebook, celular, auriculares..."
-            aria-label="Nombre del producto"
-            maxlength="120"
-            required
-          >
-
-          <button class="search-button" type="submit">
-            Buscar producto
-          </button>
-
-        </form>
-
-        <div class="search-tags">
-          <span class="tag">Exploración de productos</span>
-          <span class="tag">Comparación de precios</span>
-          <span class="tag">Análisis comercial</span>
-        </div>
-
-        <div class="search-message" id="searchMessage" role="status" aria-live="polite"></div>
-
-      </div>
-
-    </section>
-
-    <!-- INFORMACIÓN DEL PROYECTO -->
-
-    <section class="wrap" id="proyecto">
-
-      <div class="section-head">
-        <h2>Información del proyecto</h2>
-        <p>
-          Una herramienta en construcción para organizar información
-          del mercado y facilitar el análisis de oportunidades.
-        </p>
-      </div>
-
-      <div class="cards" id="funciones">
-
-        <article class="card">
-          <div class="icon">⌕</div>
-          <h3>Exploración de productos</h3>
-          <p>
-            Consultar información de productos disponibles
-            en Mercado Libre, según los permisos y servicios habilitados.
-          </p>
-        </article>
-
-        <article class="card">
-          <div class="icon">↗</div>
-          <h3>Análisis de precios</h3>
-          <p>
-            Organizar y comparar datos de precios para observar
-            diferencias y posibles oportunidades comerciales.
-          </p>
-        </article>
-
-        <article class="card">
-          <div class="icon">✦</div>
-          <h3>Análisis inteligente</h3>
-          <p>
-            Desarrollar herramientas de clasificación y evaluación
-            para priorizar productos que merezcan un análisis adicional.
-          </p>
-        </article>
-
-      </div>
-
-      <div class="status">
-        <span class="status-mark"></span>
-        <div>
-          <strong>Estado actual: desarrollo y pruebas</strong>
-          <p>
-            La interfaz del buscador está preparada.
-            La consulta de productos reales requiere completar
-            la integración con el backend y la API de Mercado Libre.
-            Este sitio todavía no ofrece un servicio operativo al público.
-          </p>
-        </div>
-      </div>
-
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="wrap foot">
-      <span>© 2026 OFERTARADAR AI</span>
-      <span>Proyecto independiente en desarrollo.</span>
+    <div class="notice" id="searchMessage" role="status" aria-live="polite">
+      Sistema en preparación. La conexión con Mercado Libre
+      se habilitará mediante el backend de OFERTARADAR AI.
     </div>
 
-    <div class="wrap disclaimer">
-      OFERTARADAR AI no es un producto oficial ni está afiliado,
-      patrocinado o respaldado por Mercado Libre.
+    <div class="results" id="results">
+      <h3>Resultados de búsqueda</h3>
+      <div class="result-empty" id="resultContent"></div>
     </div>
-  </footer>
+  </div>
+</section>
 
-  <!-- INTERACCIÓN DEL BUSCADOR -->
+<section class="wrap" id="proyecto">
+  <div class="section-head">
+    <h2>Herramientas de análisis comercial</h2>
+    <p>
+      Funcionalidades diseñadas para encontrar y evaluar
+      oportunidades de mercado.
+    </p>
+  </div>
 
-  <script>
-    const searchForm = document.getElementById("productSearch");
-    const productQuery = document.getElementById("productQuery");
-    const searchMessage = document.getElementById("searchMessage");
+  <div class="cards" id="funciones">
 
-    searchForm.addEventListener("submit", function(event) {
-      event.preventDefault();
+    <article class="card">
+      <div class="icon">⌕</div>
+      <h3>Exploración de productos</h3>
+      <p>
+        Consultar productos y recopilar información
+        comercial del mercado argentino.
+      </p>
+    </article>
 
-      const query = productQuery.value.trim();
+    <article class="card">
+      <div class="icon">↗</div>
+      <h3>Comparación de precios</h3>
+      <p>
+        Comparar precios de publicación e identificar
+        diferencias entre productos equivalentes.
+      </p>
+    </article>
 
-      if (!query) {
-        searchMessage.textContent = "Ingresá el nombre de un producto para continuar.";
-        searchMessage.classList.add("visible");
-        return;
-      }
+    <article class="card">
+      <div class="icon">✦</div>
+      <h3>Análisis inteligente</h3>
+      <p>
+        Clasificar productos y priorizar oportunidades
+        mediante criterios de evaluación comercial.
+      </p>
+    </article>
 
-      searchMessage.textContent =
-        'Producto solicitado: "' + query +
-        '". El buscador está preparado, pero la conexión con Mercado Libre todavía está pendiente.';
+    <article class="card">
+      <div class="icon">$</div>
+      <h3>Rentabilidad estimada</h3>
+      <p>
+        Evaluar costos, comisiones, gastos y posibles
+        márgenes comerciales.
+      </p>
+    </article>
 
-      searchMessage.classList.add("visible");
+    <article class="card">
+      <div class="icon">◈</div>
+      <h3>Detección de oportunidades</h3>
+      <p>
+        Identificar diferencias de precios que
+        merezcan una investigación adicional.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="icon">▤</div>
+      <h3>Panel de seguimiento</h3>
+      <p>
+        Organizar productos analizados y conservar
+        información relevante para futuras decisiones.
+      </p>
+    </article>
+
+  </div>
+
+  <div class="status">
+    <strong>Estado actual: desarrollo y pruebas</strong>
+    <p>
+      La interfaz del buscador está preparada.
+      La consulta de productos reales, la comparación de precios
+      y los análisis comerciales requieren completar la
+      integración con el backend y la API de Mercado Libre.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 OFERTARADAR AI</span>
+    <span>Proyecto independiente en desarrollo.</span>
+  </div>
+  <div class="wrap disclaimer">
+    OFERTARADAR AI no es un producto oficial ni está afiliado,
+    patrocinado o respaldado por Mercado Libre.
+  </div>
+</footer>
+
+<script>
+const searchForm = document.getElementById("searchForm");
+const productQuery = document.getElementById("productQuery");
+const category = document.getElementById("category");
+const searchMessage = document.getElementById("searchMessage");
+const results = document.getElementById("results");
+const resultContent = document.getElementById("resultContent");
+
+// La conexión real se configurará cuando el backend esté publicado.
+const API_BASE_URL = "";
+
+searchForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const query = productQuery.value.trim();
+
+  if (query.length < 2) {
+    searchMessage.textContent =
+      "Ingresá al menos dos caracteres para realizar la búsqueda.";
+    return;
+  }
+
+  results.style.display = "block";
+
+  if (!API_BASE_URL) {
+    resultContent.textContent =
+      "La búsqueda de productos reales todavía no está habilitada. " +
+      "Tu consulta fue preparada: " + query +
+      ". La conexión con el servidor se configurará en la siguiente etapa.";
+
+    searchMessage.textContent =
+      "Interfaz operativa. Pendiente de conexión con el backend.";
+
+    return;
+  }
+
+  searchMessage.textContent = "Consultando productos...";
+
+  try {
+    const params = new URLSearchParams({
+      q: query,
+      category: category.value
     });
-  </script>
+
+    const response = await fetch(
+      API_BASE_URL.replace(/\/$/, "") +
+      "/api/products/search?" + params.toString()
+    );
+
+    if (!response.ok) {
+      throw new Error("Error de comunicación: " + response.status);
+    }
+
+    const data = await response.json();
+
+    resultContent.replaceChildren();
+
+    if (!Array.isArray(data.results) || data.results.length === 0) {
+      resultContent.textContent = "No se encontraron productos.";
+    } else {
+      data.results.forEach(product => {
+        const item = document.createElement("article");
+        item.className = "card";
+
+        const name = document.createElement("h3");
+        name.textContent = product.title || "Producto sin nombre";
+
+        const price = document.createElement("p");
+        price.textContent = product.price != null
+          ? "Precio: $" + Number(product.price).toLocaleString("es-AR")
+          : "Precio no disponible";
+
+        item.append(name, price);
+
+        if (product.permalink) {
+          const link = document.createElement("a");
+          link.href = product.permalink;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Ver publicación";
+          item.appendChild(link);
+        }
+
+        resultContent.appendChild(item);
+      });
+    }
+
+    searchMessage.textContent = "Consulta completada.";
+
+  } catch (error) {
+    searchMessage.textContent =
+      "No fue posible consultar el servidor. Revisaremos la conexión.";
+    resultContent.textContent = error.message;
+  }
+});
+</script>
 
 </body>
 </html>
